@@ -13,10 +13,9 @@ export interface Post {
 
 // Vault-аас API_URL secret уншиж fetch хийдэг server-side функц
 async function getPosts(): Promise<Post[]> {
-  const apiUrl = vaultSecret("API_URL", process.env.API_URL);
+  const apiUrl = vaultSecret("API_URL");
 
   const res = await fetch(`${apiUrl}/posts`, {
-    // Next.js 14+ cache тохиргоо
     next: { revalidate: 60 }, // 60 секунд тутамд дахин fetch хийнэ
   });
 
